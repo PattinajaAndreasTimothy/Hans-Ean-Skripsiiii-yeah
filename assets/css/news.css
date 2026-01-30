@@ -1,0 +1,468 @@
+/* news.css */
+
+/* --- Umum: Variabel ROOT (Hanya untuk referensi, aslinya di home.css) --- */
+:root {
+    --bg-dark: #121212;
+    --text-light: #f0f0f0;
+    --rrq-red: #E60024; 
+    --accent-yellow: #FFC107; 
+    --border-dark: #2a2a2a;
+    --card-bg: #1a1a1a;
+    --card-hover-border: #E60024;
+}
+
+body {
+    /* Font yang saya gunakan untuk website unik */
+    font-family: 'Poppins', sans-serif;
+    background: url('../images/rrqbg.png') no-repeat center center fixed;
+    background-size: cover;
+    color: var(--text-light);
+    margin: 0;
+    line-height: 1.6;
+    overflow-x: hidden;
+    /* Jaga background gambar dari file Anda */
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+a {
+    color: var(--text-light);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--rrq-red);
+}
+
+.highlight-text {
+    color: var(--accent-yellow);
+}
+
+/* ------------------- NEWS DETAIL STYLING ------------------- */
+
+.detail-section {
+    padding-top: 30px; /* Jarak dari fixed header */
+    
+    /* KOREKSI BLUR: TETAPKAN BLUR/BG DI SINI AGAR FULL WIDTH */
+    background: rgba(0, 0, 0, 0.5);
+    
+    /* KOREKSI BLUR: Membentang penuh di atas body (FULL IMMERSIVE) */
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    transform: translateZ(0); /* Memaksa akselerasi GPU */
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.8) inset;
+}
+
+/* Container standar 1200px (dari home.css) - Pembatas lebar konten */
+/* .container sekarang berada DI DALAM detail-section */
+.detail-section .container {
+    padding-top: 50px; /* Padding atas tambahan agar konten tidak terlalu menempel */
+    padding-bottom: 30px; 
+    /* Max-width dan margin:auto sudah didefinisikan di home.css */
+}
+
+
+.detail-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* 70% Artikel, 30% Sidebar */
+    gap: 70px;
+    
+    /* HAPUS Latar Belakang dan Border, karena sudah dihandel detail-section */
+    background-color: transparent; 
+    border-radius: 0;
+    box-shadow: none; 
+    padding: 0; 
+}
+
+/* --- KONTEN UTAMA ARTIKEL (Kiri) --- */
+.main-article {
+    line-height: 1.8;
+    padding: 30px;
+}
+
+.article-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.5em;
+    margin: 15px 0 10px 0;
+    color: var(--text-light);
+}
+
+.article-meta {
+    color: #ffffff;
+    font-size: 0.9em;
+    margin-bottom: 25px;
+    border-bottom: 1px solid var(--border-dark);
+    padding-bottom: 10px;
+}
+
+.article-image-container {
+    margin-bottom: 30px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.article-main-image {
+    width: 100%;
+    height: auto;
+}
+
+.article-content p {
+    margin-bottom: 20px;
+    font-size: 1.05em;
+    color: #ffffff;
+}
+
+.separator {
+    border: 0;
+    height: 1px;
+    background: var(--border-dark);
+    margin: 30px 0;
+}
+
+.social-share {
+    color: var(--text-light);
+    font-weight: 600;
+}
+
+/* --- SIDEBAR RELATED NEWS (Kanan) --- */
+.related-sidebar {
+    padding-top: 30px; /* Padding atas agar sejajar */
+}
+
+.related-sidebar h2 {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--accent-yellow);
+    font-size: 1.4em;
+    margin-bottom: 25px;
+    border-bottom: 2px solid var(--accent-yellow);
+    padding-bottom: 10px;
+}
+
+.related-snippet {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding: 10px;
+    border-radius: 6px;
+    transition: background-color 0.3s ease;
+    background-color: rgba(255, 255, 255, 0.05); /* Sedikit transparan agar menonjol dari blur */
+}
+
+.related-snippet:hover {
+    background-color: #252525;
+}
+
+.related-snippet img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.related-info h4 {
+    font-size: 0.95em;
+    line-height: 1.3;
+    color: var(--text-light);
+    margin-bottom: 5px;
+}
+.related-info small {
+    color: #ffffff;
+    font-size: 0.8em;
+}
+
+/* CTA Sidebar */
+.cta-tournament {
+    background-color: var(--card-bg); 
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    margin-top: 30px;
+    border: 1px solid var(--rrq-red);
+}
+.cta-tournament h3 {
+    color: var(--accent-yellow);
+    margin-bottom: 10px;
+    font-size: 1.2em;
+}
+.cta-tournament p {
+    color: #ccc;
+    margin-bottom: 20px;
+}
+.cta-tournament .btn-primary {
+    width: 100%;
+}
+
+/* Responsif */
+@media (max-width: 992px) {
+    .detail-layout {
+        grid-template-columns: 1fr; 
+        gap: 30px;
+    }
+    .main-article {
+        background-color: transparent; 
+        padding: 0;
+        box-shadow: none;
+    }
+    .article-title {
+        font-size: 2em;
+    }
+}
+
+/* news.css (Tambahan di bagian akhir file) */
+
+/* ------------------- NEWS GRID MATRIX STYLING ------------------- */
+
+.news-header-control {
+    text-align: center;
+    padding-bottom: 50px;
+}
+
+.matrix-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    color: var(--text-light);
+}
+
+.matrix-subtitle {
+    color: #ccc;
+    font-size: 1.1em;
+    margin-bottom: 30px;
+}
+
+.control-bar {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.filter-select, .search-input {
+    /* Style dasar tetap sama */
+    padding: 10px 15px;
+    border-radius: 4px; /* Sedikit lebih kotak untuk kesan techy */
+    border: 1px solid var(--border-dark);
+    background-color: var(--card-bg);
+    color: var(--text-light);
+    font-size: 1em;
+    transition: border-color 0.3s ease;
+    width: 250px; /* Lebar tetap */
+}
+
+/* Tombol Filter yang DITINGKATKAN (Aksen Merah RRQ) */
+.filter-button {
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    border: 2px solid var(--rrq-red); /* Border Merah Menonjol */
+    background-color: var(--rrq-red); /* Background Solid Merah */
+    color: var(--text-light);
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(230, 0, 36, 0.4); /* Efek cahaya Merah */
+}
+
+.filter-button:hover {
+    background-color: #c7001f;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(230, 0, 36, 0.5);
+}
+
+.filter-select:focus, .search-input:focus {
+    border-color: var(--rrq-red);
+    outline: none;
+}
+
+.filter-select option {
+    background-color: var(--card-bg);
+}
+
+.news-grid-matrix {
+    display: grid;
+    /* KOREKSI KRITIS: Ganti auto-fit dengan auto-fill dan gunakan max-content */
+    /* Ini akan memastikan kolom dibuat dan kotaknya hanya menempati ruang yang diperlukan, tidak membesar */
+    grid-template-columns: repeat(auto-fill, minmax(300px, max-content)); 
+    
+    /* Tambahkan pengaturan justifikasi untuk menempatkan grid di tengah/kiri */
+    justify-content: flex-start; /* Kotak akan berkumpul di kiri */
+    
+    gap: 30px;
+    padding-bottom: 50px;
+}
+
+.matrix-card {
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.matrix-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-yellow);
+}
+
+.matrix-card .card-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.matrix-card .card-content {
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.matrix-card h3 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 1.2em;
+    line-height: 1.3;
+    color: var(--text-light);
+    margin-top: 5px;
+    margin-bottom: 10px;
+}
+
+.matrix-card .card-snippet {
+    font-size: 0.9em;
+    color: #ccc;
+    margin-bottom: 10px;
+    flex-grow: 1;
+}
+
+.matrix-card .card-date {
+    font-size: 0.8em;
+    color: #888;
+}
+
+.pagination-area {
+    text-align: center;
+    padding: 30px 0 0 0;
+}
+
+.load-more-btn {
+    /* Menggunakan style btn-secondary dari home.css */
+    padding: 12px 25px;
+    border: 2px solid var(--rrq-red);
+    color: var(--rrq-red);
+    background-color: transparent;
+}
+.load-more-btn:hover {
+    background-color: rgba(230, 0, 36, 0.1);
+}
+
+/* ------------------- KOREKSI WARNA KATEGORI UNTUK NEWS GRID ------------------- */
+
+/* Pastikan category tag memiliki styling dasar */
+.matrix-card .category-tag-small {
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    display: inline-block;
+    text-transform: uppercase;
+}
+
+/* 1. Kategori RRQ Manado (Kuning/Emas) */
+.matrix-card .category-tag-small.manado {
+    background-color: var(--accent-yellow); 
+    color: var(--bg-dark);
+}
+
+/* 2. Kategori RRQ Global (Merah) */
+.matrix-card .category-tag-small.global {
+    background-color: var(--rrq-red); 
+    color: var(--text-light);
+}
+
+/* 3. Kategori ESPORTS UMUM (Abu-abu/Gelap) */
+.matrix-card .category-tag-small.general {
+    background-color: #5a5a5a; 
+    color: var(--text-light);
+}
+
+/* news.css (Tambahan untuk Social Share Icons) */
+
+.social-share {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-weight: 600;
+}
+
+.share-icons {
+    display: flex;
+    gap: 12px;
+}
+
+.share-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    padding: 6px;
+}
+
+.share-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* Warna Ikon */
+.share-icon.facebook {
+    background-color: #3b5998;
+    color: white;
+}
+
+.share-icon.twitter {
+    background-color: #1da1f2;
+    color: white;
+}
+
+.share-icon.copy-link {
+    background-color: var(--accent-yellow);
+    color: var(--bg-dark);
+}
+
+.share-icon:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsif untuk grid matrix */
+@media (max-width: 768px) {
+    .control-bar {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .filter-select, .search-input, .filter-button {
+        width: 100%;
+    }
+    .news-grid-matrix {
+        grid-template-columns: 1fr;
+    }
+    .matrix-title {
+        font-size: 2.5em;
+    }
+}   

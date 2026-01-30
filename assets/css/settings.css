@@ -1,0 +1,316 @@
+/* assets/css/settings.css - Admin Dashboard Styling (Sidebar + Tab Layout) */
+
+/* Ambil warna dasar dari home.css (asumsi: dark mode/RRQ colors) */
+:root {
+    --bg-dark: #121212;
+    --text-light: #f0f0f0;
+    --rrq-red: #E60024; 
+    --accent-yellow: #FFC107; 
+    --border-dark: #2a2a2a;
+    --card-bg: #1a1a1a;
+    --card-bg-light: #252525;
+    --sidebar-width: 250px;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    background-image: url('../images/rrqbg.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: inherit;
+    background-size: inherit;
+    background-position: inherit;
+    background-attachment: inherit;
+    filter: blur(5px);
+    z-index: -1;
+}
+
+.settings-section {
+    padding-top: 80px; /* Jaga jarak dari header fixed */
+    min-height: 100vh;
+    display: flex;
+}
+
+/* ------------------- SIDEBAR NAVIGATION (LEFT) ------------------- */
+.admin-sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--card-bg);
+    position: fixed;
+    top: 80px; /* Di bawah header */
+    bottom: 0;
+    padding: 20px 0;
+    border-right: 1px solid var(--border-dark);
+    overflow-y: auto;
+    z-index: 40;
+}
+
+.menu-group-title {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--accent-yellow);
+    font-size: 1.1em;
+    padding: 10px 20px;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.sidebar-link {
+    display: block;
+    padding: 12px 20px;
+    color: var(--text-light);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border-left: 5px solid transparent;
+    font-weight: 500;
+}
+
+.sidebar-link:hover {
+    background-color: var(--card-bg-light);
+    border-left-color: var(--accent-yellow);
+}
+
+.sidebar-link.active {
+    background-color: var(--rrq-red);
+    border-left-color: var(--accent-yellow);
+    font-weight: 700;
+}
+
+/* Dropdown styling (untuk Games) */
+.dropdown-menu-item {
+    padding-left: 30px;
+    font-size: 0.95em;
+}
+
+/* ------------------- MAIN CONTENT AREA (RIGHT) ------------------- */
+.admin-content {
+    margin-left: var(--sidebar-width);
+    padding: 40px;
+    width: calc(100% - var(--sidebar-width));
+}
+
+.settings-header {
+    margin-bottom: 40px;
+    border-bottom: 2px solid var(--border-dark);
+    padding-bottom: 15px;
+}
+
+/* ------------------- TAB CONTENT VISIBILITY ------------------- */
+.tab-content {
+    display: none;
+}
+.tab-content.active {
+    display: block;
+}
+
+.nested-tab-content {
+    display: none;
+}
+.nested-tab-content.active {
+    display: block;
+}
+
+/* ------------------- FORM & INPUT GRID (Perbaikan Layout) ------------------- */
+.form-card {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.form-grid {
+    display: grid;
+    /* KRITIS: Layout 2 kolom yang rapi */
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.form-group-full {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    display: block;
+    color: #ccc;
+    font-size: 0.9em;
+    margin-bottom: 5px;
+}
+
+.form-group small {
+    display: block;
+    color: var(--accent-yellow);
+    font-weight: 600;
+    margin-top: 4px;
+}
+
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 4px;
+    border: 1px solid var(--border-dark);
+    background: var(--card-bg-light);
+    color: var(--text-light);
+    box-sizing: border-box;
+}
+
+/* ------------------- NESTED TABS & DATA LIST ------------------- */
+.nested-tab-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--border-dark);
+    flex-wrap: wrap;
+}
+
+.nested-tab-button {
+    background: none;
+    border: none;
+    color: var(--text-light);
+    padding: 10px 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-bottom: 3px solid transparent;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.nested-tab-button.active {
+    color: var(--rrq-red);
+    border-bottom-color: var(--rrq-red);
+}
+
+.list-table-container {
+    overflow-x: auto;
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    padding: 15px;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px;
+}
+
+.data-table th {
+    background-color: var(--card-bg-light);
+    padding: 12px 15px;
+    text-align: left;
+    font-family: 'Orbitron', sans-serif;
+    color: var(--accent-yellow);
+}
+
+.data-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--border-dark);
+    white-space: nowrap;
+}
+.data-table td strong {
+    color: var(--rrq-red);
+    display: block;
+    margin-bottom: 2px;
+}
+.data-table .status-verified { color: #4CAF50; font-weight: 700; }
+.data-table .status-pending { color: var(--accent-yellow); font-weight: 700; }
+.data-table .status-rejected { color: var(--rrq-red); font-weight: 700; }
+
+.btn-group {
+    display: flex;
+    gap: 8px;
+}
+
+/* Reuse actions */
+.btn-action {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.btn-approve { background-color: #4CAF50; color: white; }
+.btn-reject { background-color: #F44336; color: white; }
+.btn-view-details { background-color: #1a73e8; color: white; }
+.btn-primary-action { background-color: var(--rrq-red); color: white; }
+
+.no-data {
+    color: #888;
+    text-align: center;
+    padding: 40px;
+    border: 1px dashed var(--border-dark);
+    border-radius: 8px;
+    background-color: var(--card-bg);
+}
+
+/* Modal Styles for Dark Theme */
+.modal {
+    background-color: rgba(0,0,0,0.7);
+}
+
+.modal-content {
+    background-color: var(--card-bg);
+    color: var(--text-light);
+    border: 1px solid var(--border-dark);
+}
+
+/* Override for Edit User Modal to make text black on white background */
+#editUserModal .modal-content {
+    background-color: white;
+    color: black;
+}
+
+#editUserModal .form-group label {
+    color: black;
+}
+
+#editUserModal .form-group input,
+#editUserModal .form-group select,
+#editUserModal .form-group textarea {
+    background: white;
+    color: black;
+    border: 1px solid #ccc;
+}
+
+.modal-content .close {
+    color: var(--text-light);
+    font-weight: bold;
+}
+
+.modal-content .close:hover {
+    color: var(--rrq-red);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .settings-section {
+        flex-direction: column;
+    }
+    .admin-sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border-dark);
+    }
+    .admin-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px;
+    }
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    .modal-content {
+        width: 95%;
+        margin: 10% auto;
+    }
+}
