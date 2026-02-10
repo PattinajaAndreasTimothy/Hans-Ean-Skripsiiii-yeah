@@ -16,6 +16,7 @@ if (isset($conn) && !$conn->connect_error) {
 <head>
     <meta charset="UTF-8">
     <title>Official Partners - RRQ Arena Manado</title>
+    <link rel="icon" type="image/png" href="assets/images/rrq-logo.png">
     <link rel="stylesheet" href="assets/css/home.css">
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>

@@ -223,6 +223,7 @@ if (isset($_GET['msg'])) {
 <head>
   <meta charset="UTF-8">
   <title>Profil Pengguna | RRQ Arena Manado</title>
+  <link rel="icon" type="image/png" href="assets/images/rrq-logo.png">
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
   <style>
     /* GLOBAL STYLING: Diambil dari home.css */

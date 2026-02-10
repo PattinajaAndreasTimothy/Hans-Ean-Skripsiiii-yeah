@@ -1105,6 +1105,5 @@ if (isset($_GET['error'])) $error = htmlspecialchars($_GET['error']);
     </div>
 </section>
 
-<?php include 'includes/footer.php'; ?>
 </body>
 </html>

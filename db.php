@@ -1,7 +1,7 @@
 <?php
 $host = "localhost";
 $user = "root";
-$pass = "Stalin44";
+$pass = "";
 $db   = "rrq_arena";
 
 $conn = new mysqli($host, $user, $pass, $db);

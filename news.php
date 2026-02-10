@@ -117,8 +117,8 @@ usort($finalNewsData, function($a, $b) {
 <head>
   <meta charset="UTF-8">
   <title>News Hub | RRQ Arena Manado</title>
+  <link rel="icon" type="image/png" href="assets/images/rrq-logo.png">
   <link rel="stylesheet" href="assets/css/news.css"> 
-  
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>

@@ -29,6 +29,7 @@ if (empty($finalGalleryData)) {
 <head>
     <meta charset="UTF-8">
     <title>Gallery Archive - RRQ Arena Manado</title>
+    <link rel="icon" type="image/png" href="assets/images/rrq-logo.png">
     <link rel="stylesheet" href="assets/css/home.css">
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
@@ -49,7 +50,7 @@ if (empty($finalGalleryData)) {
         }
 
         .archive-header { 
-            padding: 140px 0 60px; 
+            padding: 100px 0 60px; 
             text-align: center; 
             border-bottom: 1px solid rgba(255,255,255,0.1);
         }
@@ -156,7 +157,7 @@ if (empty($finalGalleryData)) {
 <header class="archive-header">
     <div class="container">
         <h1 class="divisions-title" style="margin:0;"><span class="highlight-text">FULL</span> ARCHIVE</h1>
-        <p style="color: #aaa; margin-top:10px;">Eksplorasi visual sistem dan fasilitas RRQ Arena Manado.</p>
+        <p style="color: #ffffff; margin-top: 15px; font-family: 'Orbitron';">Eksplorasi visual sistem dan fasilitas RRQ Arena Manado.</p>
     </div>
 </header>
 
